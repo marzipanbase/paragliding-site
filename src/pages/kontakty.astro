@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+const any = site.phone || site.telegram || site.email || site.instagram;
+---
+<Base title="Контакти та запис на політ | Paragliding.com.ua" description="Як записатися на політ у тандемі або курс парапланеризму: телефон, месенджери та місце польотів.">
+  <header class="page-head"><div class="wrap"><h1>Контакти</h1><p>Напиши, що тебе цікавить, тандем чи курс, і які дні зручні.</p></div></header>
+  <section class="wrap pad">
+    {any ? (
+      <ul class="contacts">
+        {site.phone && <li><a href={`tel:${site.phone}`}>{site.phone}</a></li>}
+        {site.telegram && <li><a href={site.telegram}>Telegram</a></li>}
+        {site.instagram && <li><a href={site.instagram}>Instagram</a></li>}
+        {site.email && <li><a href={`mailto:${site.email}`}>{site.email}</a></li>}
+        {site.location && <li>{site.location}</li>}
+      </ul>
+    ) : <p class="lead">Запис ще не відкрито. Контакти з'являться тут перед запуском сайту.</p>}
+  </section>
+</Base>

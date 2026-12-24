@@ -1,0 +1,39 @@
+---
+// Крило знизу, як його бачить пілот. Геометрія рахується, щоб нервюри та стропи збігалися.
+const N = 30;
+const cx = 620, pilot = [620, 800];
+const A = (64 * Math.PI) / 180;
+const pt = (t: number, inset: number) => {
+  const a = t * A;
+  return [cx + (600 - inset * 0.5) * (Math.sin(a) / Math.sin(A)), 40 + inset + 560 * (1 - Math.cos(a))];
+};
+const chord = (t: number) => 175 * Math.sqrt(1 - 0.9 * t * t);
+const f = (p: number[]) => p.map((n) => n.toFixed(1)).join(' ');
+const ts = Array.from({ length: N + 1 }, (_, i) => -1 + (2 * i) / N);
+const colour = (i: number) => {
+  const d = Math.min(i, N - 1 - i);
+  if (d < 4) return 'var(--ink)';
+  if (d < 7) return 'var(--sun)';
+  return i % 2 ? 'var(--wing)' : 'var(--wing-deep)';
+};
+const cells = ts.slice(0, -1).map((t, i) => {
+  const u = ts[i + 1], m = (t + u) / 2;
+  const a = pt(t, 0), b = pt(u, 0), c = pt(u, chord(u)), d = pt(t, chord(t));
+  return { d: `M${f(a)}Q${f(pt(m, -7))} ${f(b)}L${f(c)}Q${f(pt(m, chord(m) + 5))} ${f(d)}Z`, fill: colour(i) };
+});
+const lines = ts.filter((_, i) => i % 2 === 0).flatMap((t) => {
+  const side = t < 0 ? -1 : 1;
+  const riser = [pilot[0] + side * 15, pilot[1] - 62];
+  return [0.18, 0.62].map((k) => `M${f(pt(t, chord(t) * k))}L${f(riser)}`);
+});
+---
+<svg viewBox="0 0 1240 880" role="img" aria-label="Параплан, вигляд знизу: крило, стропи та пілот">
+  {cells.map((c) => <path d={c.d} style={`fill:${c.fill}`} stroke="#fff" stroke-opacity=".35" stroke-width="1.5" />)}
+  <path d={lines.join('')} fill="none" stroke="var(--ink)" stroke-width="1.1" stroke-opacity=".55" />
+  <g style="fill:var(--ink)">
+    <path d="M605 738l8 46M635 738l-8 46" stroke="var(--ink)" stroke-width="4" fill="none" />
+    <circle cx="620" cy="774" r="12" style="fill:var(--sun)" />
+    <path d="M601 790q19-9 38 0l5 34q-24 14-48 0z" />
+    <path d="M605 826l-5 34M635 826l5 34" stroke="var(--ink)" stroke-width="8" stroke-linecap="round" />
+  </g>
+</svg>
