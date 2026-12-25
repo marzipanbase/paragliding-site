@@ -1,0 +1,257 @@
+/*
+  Дизайн-система «Спокійне небо».
+  Єдине місце, де задано кольори, шрифти, розміри, відступи й радіуси.
+  Усе це видно на сторінці /styleguide/.
+*/
+@import 'tailwindcss';
+@import '@fontsource-variable/geologica';
+@import '@fontsource-variable/golos-text';
+
+/* ---------- Змінні ---------- */
+
+@theme static {
+  /* Вимикаємо стандартні значення Tailwind: доступні лише наші */
+  --*: initial;
+
+  /* Кольори */
+  --color-bg: #ffffff;
+  --color-sky: #eef5fb;
+  --color-deep: #0b2f52;
+  --color-ink: #12263a;
+  --color-muted: #4a5f73;
+  --color-link: #0f4c81;
+  --color-border: #6f8699;
+  /* Акцент: лише головна кнопка й важливі позначки.
+     Текст на ньому тільки --color-ink, ніколи не білий.
+     Не використовувати для тексту на світлому фоні. */
+  --color-accent: #f58a1f;
+  --color-accent-hover: #ff9f40;
+
+  /* Шрифти */
+  --font-heading: 'Geologica Variable', system-ui, sans-serif;
+  --font-body: 'Golos Text Variable', system-ui, sans-serif;
+  --default-font-family: var(--font-body);
+  --font-weight-regular: 400;
+  --font-weight-medium: 500;
+  --font-weight-bold: 600;
+
+  /* Розміри тексту на телефоні. Для ширших екранів дивись нижче */
+  --text-small: 0.9375rem; /* 15px */
+  --text-base: 1.0625rem; /* 17px */
+  --text-h4: 1.1875rem; /* 19px */
+  --text-h3: 1.375rem; /* 22px */
+  --text-h2: 1.625rem; /* 26px */
+  --text-h1: 2rem; /* 32px */
+
+  /* Міжрядковий інтервал */
+  --leading-heading: 1.2;
+  --leading-small: 1.5;
+  --leading-body: 1.65;
+
+  /* Відступи: p-4, gap-6, mt-12 тощо */
+  --spacing-0: 0rem;
+  --spacing-1: 0.25rem; /* 4px */
+  --spacing-2: 0.5rem; /* 8px */
+  --spacing-3: 0.75rem; /* 12px */
+  --spacing-4: 1rem; /* 16px */
+  --spacing-6: 1.5rem; /* 24px */
+  --spacing-8: 2rem; /* 32px */
+  --spacing-12: 3rem; /* 48px */
+  --spacing-16: 4rem; /* 64px */
+  --spacing-24: 6rem; /* 96px */
+
+  /* Радіуси */
+  --radius-small: 0.25rem; /* 4px */
+  --radius-medium: 0.5rem; /* 8px */
+  --radius-large: 1rem; /* 16px */
+
+  /* Ширина: колонка статті (60–75 символів у рядку) і вся сторінка */
+  --container-article: 40rem;
+  --container-page: 72rem;
+
+  /* Ширина екрана, з якої діють md: та lg: */
+  --breakpoint-md: 48rem; /* 768px */
+  --breakpoint-lg: 64rem; /* 1024px */
+
+  /* Фокус для клавіатури: темна рамка зі світлим проміжком,
+     тому її видно і на світлому, і на темному фоні */
+  --focus-width: 3px;
+  --focus-color: var(--color-deep);
+  --focus-gap-color: var(--color-bg);
+}
+
+/* Розміри тексту від 768px */
+@layer theme {
+  @media (width >= 48rem) {
+    :root {
+      --text-base: 1.125rem; /* 18px */
+      --text-h4: 1.25rem; /* 20px */
+      --text-h3: 1.5rem; /* 24px */
+      --text-h2: 2.125rem; /* 34px */
+      --text-h1: 3rem; /* 48px */
+    }
+  }
+}
+
+/* ---------- Базові стилі ---------- */
+
+@layer base {
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-ink);
+    font-size: var(--text-base);
+    line-height: var(--leading-body);
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .h1,
+  .h2,
+  .h3,
+  .h4 {
+    color: var(--color-deep);
+    font-family: var(--font-heading);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--leading-heading);
+    text-wrap: balance;
+  }
+
+  h1 {
+    font-size: var(--text-h1);
+  }
+  h2 {
+    font-size: var(--text-h2);
+  }
+  h3 {
+    font-size: var(--text-h3);
+  }
+  h4 {
+    font-size: var(--text-h4);
+  }
+
+  /* Вигляд заголовка без зміни його рівня в структурі сторінки */
+  .h1 {
+    font-size: var(--text-h1);
+  }
+  .h2 {
+    font-size: var(--text-h2);
+  }
+  .h3 {
+    font-size: var(--text-h3);
+  }
+  .h4 {
+    font-size: var(--text-h4);
+  }
+
+  small,
+  .small {
+    color: var(--color-muted);
+    font-size: var(--text-small);
+    line-height: var(--leading-small);
+  }
+
+  a {
+    color: var(--color-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  a:hover {
+    color: var(--color-deep);
+    text-decoration-thickness: 2px;
+  }
+
+  /* .is-focus показує фокус на /styleguide/ */
+  :focus-visible,
+  .is-focus {
+    outline: var(--focus-width) solid var(--focus-color);
+    outline-offset: var(--focus-width);
+    box-shadow: 0 0 0 var(--focus-width) var(--focus-gap-color);
+  }
+}
+
+/* ---------- Спільні елементи ---------- */
+
+@layer components {
+  /* Колонка статті: відступи, списки, цитати, таблиці */
+  .article {
+    max-width: var(--container-article);
+  }
+  .article > * + * {
+    margin-top: var(--spacing-6);
+  }
+  .article ul,
+  .article ol {
+    padding-left: var(--spacing-6);
+  }
+  .article ul {
+    list-style: disc;
+  }
+  .article ol {
+    list-style: decimal;
+  }
+  .article li + li {
+    margin-top: var(--spacing-2);
+  }
+  .article li::marker {
+    color: var(--color-muted);
+  }
+  .article blockquote {
+    background-color: var(--color-sky);
+    border-radius: var(--radius-medium);
+    padding: var(--spacing-6);
+  }
+
+  /* Широка таблиця гортається всередині себе, а не разом зі сторінкою */
+  .table-scroll {
+    overflow-x: auto;
+  }
+  .article table {
+    width: 100%;
+    text-align: left;
+  }
+  .article th,
+  .article td {
+    border-bottom: 1px solid var(--color-border);
+    padding: var(--spacing-3);
+    vertical-align: top;
+  }
+  .article th {
+    background-color: var(--color-sky);
+    font-weight: var(--font-weight-bold);
+  }
+
+  /* Кнопки. .is-hover показує наведення на /styleguide/ */
+  .button {
+    display: inline-block;
+    border: 1px solid transparent;
+    border-radius: var(--radius-medium);
+    padding: var(--spacing-3) var(--spacing-6);
+    color: var(--color-ink);
+    font-weight: var(--font-weight-medium);
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .button:hover {
+    color: var(--color-ink);
+  }
+  .button-primary {
+    background-color: var(--color-accent);
+  }
+  .button-primary:hover,
+  .button-primary.is-hover {
+    background-color: var(--color-accent-hover);
+  }
+  .button-secondary {
+    background-color: var(--color-bg);
+    border-color: var(--color-border);
+  }
+  .button-secondary:hover,
+  .button-secondary.is-hover {
+    background-color: var(--color-sky);
+    border-color: var(--color-deep);
+  }
+}
