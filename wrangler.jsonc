@@ -1,0 +1,8 @@
+{
+  // Налаштування Cloudflare Workers Static Assets: лише готові файли з dist, без адаптера
+  "name": "paragliding-site",
+  "compatibility_date": "2026-12-25",
+  "assets": {
+    "directory": "./dist"
+  }
+}

@@ -38,6 +38,8 @@
 - `src/styles/global.css`: дизайн-система, тобто всі змінні, базові стилі й кнопки
 - `src/pages/styleguide.astro`: службова сторінка `/styleguide/`, де видно дизайн-систему (noindex, немає в sitemap)
 - `astro.config.mjs`: налаштування Astro, Tailwind і sitemap
+- `wrangler.jsonc`: налаштування Cloudflare Workers Static Assets, публікується папка `dist`
+- `public/_headers`: закриває тимчасові адреси `workers.dev` від пошукових систем (noindex)
 
 Онови цей список, коли з'являться нові папки. План є в `ROADMAP.md`.
 
