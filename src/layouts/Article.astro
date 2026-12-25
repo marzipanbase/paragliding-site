@@ -1,0 +1,109 @@
+---
+// Шаблон статті. Текст статті передається всередину: <Article ...><Content /></Article>.
+// Порожні блоки не показуються
+import type { MarkdownHeading } from 'astro';
+import LinkList from '../components/LinkList.astro';
+import Photo, { type PhotoSource } from '../components/Photo.astro';
+import ReviewBadge from '../components/ReviewBadge.astro';
+import SafetyWarning from '../components/SafetyWarning.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import UpdatedAt from '../components/UpdatedAt.astro';
+import { labels } from '../data/site';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  section: string;
+  updated?: Date | string;
+  needsReview: boolean;
+  photo?: PhotoSource;
+  sources: { text: string; href?: string }[];
+  /** Підзаголовки статті, які повертає render() */
+  headings: MarkdownHeading[];
+  /** Усі опубліковані статті. Шаблон сам обере до 3 з того самого розділу */
+  articles: { title: string; section: string; href: string }[];
+  noindex?: boolean;
+}
+
+const {
+  title,
+  description,
+  section,
+  updated,
+  needsReview,
+  photo,
+  sources,
+  headings,
+  articles,
+  noindex,
+} = Astro.props;
+
+const contents = headings.filter(({ depth }) => depth === 2);
+const related = articles
+  .filter((article) => article.section === section && article.href !== Astro.url.pathname)
+  .slice(0, 3)
+  .map((article) => ({ text: article.title, href: article.href }));
+
+// Широка таблиця гортається всередині себе, а не разом зі сторінкою. tabindex потрібен,
+// щоб гортати її з клавіатури
+const text = (await Astro.slots.render('default'))
+  .replaceAll('<table', '<div class="table-scroll" tabindex="0"><table')
+  .replaceAll('</table>', '</table></div>');
+---
+
+<Base title={title} description={description} noindex={noindex}>
+  <article>
+    <header class="bg-sky">
+      <div class="mx-auto max-w-page px-4 py-12 md:px-8 md:py-16">
+        <h1>{title}</h1>
+        <p class="mt-6 max-w-article">{description}</p>
+        {
+          (updated || needsReview) && (
+            <div class="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3">
+              {updated && <UpdatedAt date={updated} />}
+              {needsReview && <ReviewBadge />}
+            </div>
+          )
+        }
+      </div>
+    </header>
+
+    {/* Від 1024px зміст стоїть праворуч і лишається на екрані під час читання */}
+    <div
+      class="mx-auto grid max-w-page grid-cols-1 gap-x-16 px-4 py-12 md:px-8 md:py-16 lg:grid-cols-[minmax(0,var(--container-article))_minmax(0,1fr)] lg:grid-rows-[auto_1fr]"
+    >
+      {
+        photo && (
+          <Photo
+            photo={photo}
+            sizes="(width >= 48rem) 40rem, 100vw"
+            priority
+            class="mb-8 aspect-3/2 max-w-article rounded-medium"
+          />
+        )
+      }
+      {
+        contents.length > 0 && (
+          <div class="mb-8 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:mb-0">
+            <div class="lg:sticky lg:top-0 lg:max-h-screen lg:overflow-y-auto lg:p-2">
+              <TableOfContents items={contents} />
+            </div>
+          </div>
+        )
+      }
+      <div class="lg:col-start-1 lg:row-start-2">
+        <div class="max-w-article"><SafetyWarning /></div>
+        <div class="article mt-8 [&_h2]:mt-12 [&_h3]:mt-8" set:html={text} />
+        {
+          (sources.length > 0 || related.length > 0) && (
+            <div class="mt-16 grid max-w-article gap-8 border-t border-border pt-8">
+              {sources.length > 0 && <LinkList title={labels.sources} items={sources} />}
+              {related.length > 0 && <LinkList title={labels.related} items={related} />}
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </article>
+</Base>

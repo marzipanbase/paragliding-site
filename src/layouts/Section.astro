@@ -1,0 +1,30 @@
+---
+// Шаблон розділу: заголовок, вступ і список статей
+import ArticleList, { type ArticleItem } from '../components/ArticleList.astro';
+import { labels } from '../data/site';
+import Base from './Base.astro';
+
+interface Props {
+  title: string;
+  /** Вступ. Він же опис сторінки для пошукових систем */
+  description: string;
+  articles: ArticleItem[];
+  noindex?: boolean;
+}
+
+const { title, description, articles, noindex } = Astro.props;
+---
+
+<Base title={title} description={description} noindex={noindex}>
+  <header class="bg-sky">
+    <div class="mx-auto max-w-page px-4 py-12 md:px-8 md:py-24">
+      <h1>{title}</h1>
+      <p class="mt-6 max-w-article">{description}</p>
+    </div>
+  </header>
+
+  <section class="mx-auto max-w-page px-4 py-16 md:px-8 md:py-24">
+    <h2 class="mb-8">{labels.allArticles}</h2>
+    {articles.length > 0 ? <ArticleList articles={articles} /> : <p>[ТЕКСТ: статей ще немає]</p>}
+  </section>
+</Base>

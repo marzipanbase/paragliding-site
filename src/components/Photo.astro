@@ -1,0 +1,42 @@
+---
+// Фото або його заглушка: замість фото можна передати текст [ФОТО: ...].
+// Пропорції задає class, наприклад aspect-16/9
+import type { ImageMetadata } from 'astro';
+import { Image } from 'astro:assets';
+
+export type PhotoSource = string | { src: ImageMetadata; alt: string };
+
+interface Props {
+  photo: PhotoSource;
+  /** Ширина фото на екрані, як в атрибуті sizes */
+  sizes: string;
+  /** Для фото на першому екрані: завантажити одразу */
+  priority?: boolean;
+  class?: string;
+}
+
+const { photo, sizes, priority, class: className } = Astro.props;
+---
+
+{
+  typeof photo === 'string' ? (
+    <div
+      class:list={[
+        // На блакитному фоні заглушка біла, щоб її було видно
+        'flex items-center justify-center bg-sky p-6 text-center text-muted in-[.bg-sky]:bg-bg',
+        className,
+      ]}
+    >
+      {photo}
+    </div>
+  ) : (
+    <Image
+      src={photo.src}
+      alt={photo.alt}
+      widths={[400, 800, 1200, 2200]}
+      sizes={sizes}
+      priority={priority}
+      class:list={['w-full object-cover', className]}
+    />
+  )
+}

@@ -1,0 +1,69 @@
+---
+// Показ шаблону статті із заглушками. Закрито від пошукових систем
+import { menu } from '../../data/site';
+import Article from '../../layouts/Article.astro';
+
+const section = menu[0].label;
+const heading = '[ЗАГОЛОВОК] '.repeat(3);
+const paragraph = '[ТЕКСТ] '.repeat(45);
+const headings = [1, 2, 3, 4].map((number) => ({ depth: 2, slug: `rozdil-${number}`, text: heading }));
+---
+
+<Article
+  title={'[ЗАГОЛОВОК] '.repeat(5)}
+  description={'[ТЕКСТ] '.repeat(20)}
+  section={section}
+  updated="[ДАТА]"
+  needsReview
+  photo="[ФОТО: до статті, 3:2]"
+  sources={[
+    { text: '[ДЖЕРЕЛО] '.repeat(3), href: '#' },
+    { text: '[ДЖЕРЕЛО] '.repeat(6), href: '#' },
+    { text: '[ДЖЕРЕЛО] '.repeat(3) },
+  ]}
+  headings={headings}
+  articles={[1, 2, 3].map(() => ({ title: heading, section, href: '#' }))}
+  noindex
+>
+  <p>{paragraph}</p>
+
+  <h2 id={headings[0].slug}>{heading}</h2>
+  <p>{paragraph}</p>
+  <ul>
+    <li>{'[ТЕКСТ] '.repeat(6)}</li>
+    <li>{'[ТЕКСТ] '.repeat(14)}</li>
+    <li>{'[ТЕКСТ] '.repeat(8)}</li>
+  </ul>
+  <p>{paragraph}</p>
+
+  <h2 id={headings[1].slug}>{heading}</h2>
+  <p>{paragraph}</p>
+  <h3>{heading}</h3>
+  <p>{paragraph}</p>
+  <ol>
+    <li>{'[ТЕКСТ] '.repeat(6)}</li>
+    <li>{'[ТЕКСТ] '.repeat(14)}</li>
+    <li>{'[ТЕКСТ] '.repeat(8)}</li>
+  </ol>
+
+  <h2 id={headings[2].slug}>{heading}</h2>
+  <p>{paragraph}</p>
+  <blockquote>
+    <p>{'[ЦИТАТА] '.repeat(16)}</p>
+  </blockquote>
+  <p>{paragraph}</p>
+
+  <h2 id={headings[3].slug}>{heading}</h2>
+  <p>{paragraph}</p>
+  <table>
+    <thead>
+      <tr>
+        {[1, 2, 3, 4].map(() => <th>[СТОВПЕЦЬ]</th>)}
+      </tr>
+    </thead>
+    <tbody>
+      {[1, 2, 3].map(() => <tr>{[1, 2, 3, 4].map(() => <td>{'[ТЕКСТ] '.repeat(3)}</td>)}</tr>)}
+    </tbody>
+  </table>
+  <p>{paragraph}</p>
+</Article>

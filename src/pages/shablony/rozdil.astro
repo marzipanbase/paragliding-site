@@ -1,0 +1,15 @@
+---
+// Показ шаблону розділу із заглушками. Закрито від пошукових систем
+import Section from '../../layouts/Section.astro';
+
+const articles = [1, 2, 3, 4, 5, 6].map((number) => ({
+  id: `stattia-${number}`,
+  title: '[ЗАГОЛОВОК] '.repeat(number % 2 ? 2 : 4),
+  description: '[ТЕКСТ] '.repeat(number % 2 ? 12 : 8),
+  href: '#',
+  // Дві останні картки показують вигляд без фото
+  photo: number < 5 ? '[ФОТО: до статті, 3:2]' : undefined,
+}));
+---
+
+<Section title="[ЗАГОЛОВОК]" description={'[ТЕКСТ] '.repeat(24)} articles={articles} noindex />

@@ -1,0 +1,62 @@
+---
+// Головна сторінка. Замість текстів і фото поки заглушки.
+// Коли власник погодить тексти, прибери noindex тут і адресу "/" з фільтра в astro.config.mjs
+import ArticleList from '../components/ArticleList.astro';
+import Photo from '../components/Photo.astro';
+import SafetyWarning from '../components/SafetyWarning.astro';
+import { labels, menu } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const title = '[ЗАГОЛОВОК: до 60 символів]';
+
+// ТИМЧАСОВО: справжніх статей і їхніх адрес ще немає
+const articles = [1, 2, 3].map((number) => ({
+  id: `stattia-${number}`,
+  title: '[ЗАГОЛОВОК: назва статті, до 60 символів]',
+  description: '[ТЕКСТ: про що стаття, 1–2 речення]',
+  href: '#',
+  photo: '[ФОТО: до статті, 3:2]',
+}));
+---
+
+<Base title={title} noindex>
+  <section class="bg-sky">
+    <div class="mx-auto max-w-page px-4 py-12 md:px-8 md:py-24">
+      <h1>{title}</h1>
+      <p class="mt-6 max-w-article">[ТЕКСТ: про що сайт, 1–2 речення]</p>
+      <a href="#" class="button button-primary mt-8">[КНОПКА]</a>
+      <Photo
+        photo="[ФОТО: параплан у небі, 16:9]"
+        sizes="(width >= 72rem) 68rem, 100vw"
+        priority
+        class="mt-12 aspect-16/9 rounded-large md:mt-16"
+      />
+    </div>
+  </section>
+
+  <section class="mx-auto max-w-page px-4 py-16 md:px-8 md:py-24">
+    <h2 class="mb-8">[ЗАГОЛОВОК: блок статей]</h2>
+    <ArticleList articles={articles} />
+    <a href="#" class="mt-12 inline-block font-medium">{labels.allArticles}</a>
+  </section>
+
+  <section class="mx-auto max-w-page px-4 md:px-8">
+    <h2 class="mb-8">[ЗАГОЛОВОК: блок розділів]</h2>
+    <ul class="border-t border-border">
+      {
+        menu.map(({ label, href }) => (
+          <li class="grid gap-2 border-b border-border py-6 md:grid-cols-3 md:items-baseline md:gap-8">
+            <a href={href} class="h3 w-fit">
+              {label}
+            </a>
+            <p class="md:col-span-2">[ТЕКСТ: про що розділ, 1 речення]</p>
+          </li>
+        ))
+      }
+    </ul>
+  </section>
+
+  <div class="mx-auto max-w-page px-4 py-16 md:px-8 md:py-24">
+    <SafetyWarning />
+  </div>
+</Base>
