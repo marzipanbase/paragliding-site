@@ -36,7 +36,17 @@
 ## 4. Структура
 
 - `src/styles/global.css`: дизайн-система, тобто всі змінні, базові стилі й кнопки
-- `src/pages/styleguide.astro`: службова сторінка `/styleguide/`, де видно дизайн-систему (noindex, немає в sitemap)
+- `src/data/site.ts`: усі погоджені службові написи й пункти меню
+- `src/layouts/Base.astro`: основа кожної сторінки (title, description, noindex, шапка, підвал)
+- `src/components/`: спільні блоки
+  - `Header.astro`, `Footer.astro`: шапка з меню та підвал
+  - `ArticleCard.astro`: картка статті, з фото або без
+  - `SafetyWarning.astro`: попередження про безпеку
+  - `ReviewBadge.astro`: позначка «Потрібна перевірка інструктором»
+  - `TableOfContents.astro`, `UpdatedAt.astro`: зміст статті та рядок «Оновлено»
+  - `LinkList.astro`: блоки «Джерела» і «Читайте також»
+- `src/pages/404.astro`: сторінка помилки (noindex)
+- `src/pages/styleguide.astro`: службова сторінка `/styleguide/`, де видно дизайн-систему та спільні блоки (noindex, немає в sitemap)
 - `astro.config.mjs`: налаштування Astro, Tailwind і sitemap
 - `wrangler.jsonc`: налаштування Cloudflare Workers Static Assets, публікується папка `dist`
 - `public/_headers`: закриває тимчасові адреси `workers.dev` від пошукових систем (noindex)

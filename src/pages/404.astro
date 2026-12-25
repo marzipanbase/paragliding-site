@@ -1,0 +1,11 @@
+---
+import { labels } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title={labels.notFound} noindex>
+  <div class="mx-auto max-w-page px-4 py-16 md:px-8 md:py-24">
+    <h1>{labels.notFound}</h1>
+    <a href="/" class="button button-primary mt-8">{labels.home}</a>
+  </div>
+</Base>
