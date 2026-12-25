@@ -1,0 +1,177 @@
+---
+// Службова сторінка: показує дизайн-систему. Закрита від пошукових систем.
+import '../styles/global.css';
+import css from '../styles/global.css?raw';
+
+// Коди кольорів і розміри читаємо з global.css, щоб вони завжди збігалися
+const token = (name: string) => {
+  const value = css.match(new RegExp(`--${name}:\\s*([^;]+);`))?.[1];
+  if (!value) throw new Error(`У global.css немає змінної --${name}`);
+  return value;
+};
+
+const colors = [
+  ['bg', 'Фон'],
+  ['sky', 'Світле небо'],
+  ['deep', 'Глибокий синій'],
+  ['ink', 'Основний текст'],
+  ['muted', 'Другорядний текст'],
+  ['link', 'Посилання'],
+  ['border', 'Рамки полів і кнопок'],
+  ['accent', 'Акцент'],
+  ['accent-hover', 'Акцент при наведенні'],
+].map(([id, name]) => ({ id, name, code: token(`color-${id}`).toUpperCase() }));
+
+const spacing = [1, 2, 3, 4, 6, 8, 12, 16, 24].map((step) => ({
+  step,
+  px: parseFloat(token(`spacing-${step}`)) * 16,
+}));
+
+const states = [
+  ['Звичайний стан', ''],
+  ['При наведенні', 'is-hover'],
+  ['З фокусом', 'is-focus'],
+];
+
+const buttons = [
+  ['Головна', 'button-primary'],
+  ['Другорядна', 'button-secondary'],
+];
+
+const section = 'grid grid-cols-1 gap-6 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12';
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>Дизайн-система</title>
+  </head>
+  <body>
+    <header class="bg-sky">
+      <div class="mx-auto max-w-page px-4 py-12 md:px-8 md:py-16">
+        <h1>Дизайн-система</h1>
+      </div>
+    </header>
+
+    <main class="mx-auto max-w-page px-4 md:px-8">
+      <section class={section}>
+        <h2 class="h3">Кольори</h2>
+        <ul class="grid grid-cols-2 gap-6 md:grid-cols-3">
+          {
+            colors.map(({ id, name, code }) => (
+              <li>
+                <div
+                  class="h-24 rounded-medium border border-border"
+                  style={`background-color: var(--color-${id})`}
+                />
+                <p class="mt-2 font-medium">{name}</p>
+                <p class="small">{code}</p>
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+
+      <section class={section}>
+        <h2 class="h3">Заголовки й текст</h2>
+        <div class="article">
+          <p class="h1">[ЗАГОЛОВОК H1]</p>
+          <p class="h2">[ЗАГОЛОВОК H2]</p>
+          <p class="h3">[ЗАГОЛОВОК H3]</p>
+          <p class="h4">[ЗАГОЛОВОК H4]</p>
+          <p>{'[ТЕКСТ: основний] '.repeat(12)}</p>
+          <p class="small">{'[ТЕКСТ: дрібний] '.repeat(8)}</p>
+          <p class="h2">Ґґ Єє Іі Її ’ « » — №</p>
+          <p>Ґґ Єє Іі Її ’ « » — №</p>
+        </div>
+      </section>
+
+      <section class={section}>
+        <h2 class="h3">Елементи статті</h2>
+        <div class="article">
+          <p>[ТЕКСТ] <a href="#top">[ПОСИЛАННЯ]</a> [ТЕКСТ]</p>
+          <ul>
+            <li>[ПУНКТ СПИСКУ]</li>
+            <li>[ПУНКТ СПИСКУ]</li>
+            <li>[ПУНКТ СПИСКУ]</li>
+          </ul>
+          <ol>
+            <li>[ПУНКТ СПИСКУ]</li>
+            <li>[ПУНКТ СПИСКУ]</li>
+            <li>[ПУНКТ СПИСКУ]</li>
+          </ol>
+          <blockquote>
+            <p>{'[ЦИТАТА] '.repeat(8)}</p>
+          </blockquote>
+          <div class="table-scroll" role="region" aria-label="Таблиця" tabindex="0">
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">[СТОВПЕЦЬ]</th>
+                  <th scope="col">[СТОВПЕЦЬ]</th>
+                  <th scope="col">[СТОВПЕЦЬ]</th>
+                </tr>
+              </thead>
+              <tbody>
+                {
+                  [1, 2, 3].map(() => (
+                    <tr>
+                      <td>[ТЕКСТ]</td>
+                      <td>[ТЕКСТ]</td>
+                      <td>[ТЕКСТ]</td>
+                    </tr>
+                  ))
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section class={section}>
+        <h2 class="h3">Кнопки</h2>
+        <div class="grid gap-8">
+          {
+            buttons.map(([name, variant]) => (
+              <div>
+                <h3 class="h4">{name}</h3>
+                <ul class="mt-4 grid gap-6 md:grid-cols-3">
+                  {states.map(([label, state]) => (
+                    <li>
+                      <p class="small mb-3">{label}</p>
+                      <button type="button" class:list={['button', variant, state]}>
+                        [КНОПКА]
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))
+          }
+        </div>
+      </section>
+
+      <section class={section}>
+        <h2 class="h3">Відступи</h2>
+        <ul class="grid gap-3">
+          {
+            spacing.map(({ step, px }) => (
+              <li class="flex items-center gap-4">
+                <span class="small w-24 shrink-0">
+                  {step}: {px} px
+                </span>
+                <span
+                  class="h-6 rounded-small bg-deep"
+                  style={`width: var(--spacing-${step})`}
+                />
+              </li>
+            ))
+          }
+        </ul>
+      </section>
+    </main>
+  </body>
+</html>
