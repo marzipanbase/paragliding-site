@@ -4,14 +4,25 @@ export const siteName = 'paragliding.com.ua';
 
 // ТИМЧАСОВО: сторінок ще немає, тому посилання ведуть на "#".
 // Коли з'явиться сторінка, заміни тут "#" на її адресу.
-export const menu = [
-  { label: 'Початківцям', href: '#' },
-  { label: 'Навчання', href: '#' },
-  { label: 'Спорядження', href: '#' },
-  { label: 'Погода', href: '#' },
-  { label: 'Безпека', href: '#' },
-  { label: 'Про сайт', href: '#' },
+// inMenu: false ховає розділ із меню, підвалу й переліку на головній,
+// але статті з цим розділом лишаються дозволеними.
+export const sections = [
+  { label: 'Початківцям', href: '#', inMenu: true },
+  { label: 'Навчання', href: '#', inMenu: true },
+  { label: 'Спорядження', href: '#', inMenu: true },
+  { label: 'Погода', href: '#', inMenu: true },
+  { label: 'Безпека', href: '#', inMenu: false },
+  { label: 'Про сайт', href: '#', inMenu: true },
 ];
+
+export const menu = sections.filter(({ inMenu }) => inMenu);
+
+// Примітка про закрите небо. Щоб прибрати її з усього сайту, постав show: false
+export const closedSky = {
+  show: true,
+  title: 'Зараз в Україні не літаємо',
+  text: 'Через воєнний стан небо закрите для цивільних польотів. Матеріали сайту допоможуть підготуватися до мирного часу.',
+};
 
 // ТИМЧАСОВО: сторінки ще немає, тому "#"
 export const privacy = { label: 'Політика конфіденційності', href: '#' };
@@ -35,6 +46,7 @@ export const labels = {
   // Попередження про безпеку
   warningTitle: 'Важливо для безпеки',
   warningText: 'Ця стаття не замінює навчання з інструктором.',
+  warningTextHome: 'Матеріали сайту не замінюють навчання з інструктором.', // лише на головній
 
   // Сторінка помилки
   notFound: 'Сторінку не знайдено',

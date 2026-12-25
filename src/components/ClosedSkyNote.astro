@@ -1,0 +1,22 @@
+---
+// Примітка про закрите небо. Вмикається й вимикається в src/data/site.ts: closedSky.show
+import { closedSky } from '../data/site';
+
+interface Props {
+  /** Відступи навколо примітки. Коли її вимкнено, вони теж зникають */
+  class?: string;
+}
+
+const { class: className } = Astro.props;
+---
+
+{
+  closedSky.show && (
+    <div class={className}>
+      <div role="note" class="rounded-r-medium border-l-8 border-accent bg-sky p-6">
+        <p class="h4">{closedSky.title}</p>
+        <p class="mt-2">{closedSky.text}</p>
+      </div>
+    </div>
+  )
+}

@@ -1,12 +1,13 @@
 ---
 // Службова сторінка: показує дизайн-систему. Закрита від пошукових систем.
 import ArticleCard from '../components/ArticleCard.astro';
+import ClosedSkyNote from '../components/ClosedSkyNote.astro';
 import LinkList from '../components/LinkList.astro';
 import ReviewBadge from '../components/ReviewBadge.astro';
 import SafetyWarning from '../components/SafetyWarning.astro';
 import TableOfContents from '../components/TableOfContents.astro';
 import UpdatedAt from '../components/UpdatedAt.astro';
-import { labels } from '../data/site';
+import { closedSky, labels } from '../data/site';
 import Base from '../layouts/Base.astro';
 import css from '../styles/global.css?raw';
 
@@ -190,6 +191,14 @@ const section = 'grid grid-cols-1 gap-6 py-12 lg:grid-cols-[minmax(0,1fr)_minmax
           <h3 class="h4 mb-4">Попередження про безпеку</h3>
           <div class="article"><SafetyWarning /></div>
         </div>
+        {
+          closedSky.show && (
+            <div>
+              <h3 class="h4 mb-4">Примітка про закрите небо</h3>
+              <ClosedSkyNote class="article" />
+            </div>
+          )
+        }
         <div>
           <h3 class="h4 mb-4">Позначка</h3>
           <ReviewBadge />

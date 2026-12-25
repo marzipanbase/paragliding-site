@@ -1,9 +1,16 @@
 ---
 // Попередження про безпеку
 import { labels } from '../data/site';
+
+interface Props {
+  /** Без нього показується текст для статей */
+  text?: string;
+}
+
+const { text = labels.warningText } = Astro.props;
 ---
 
 <div role="note" class="rounded-r-medium border-l-8 border-accent bg-sky p-6">
   <p class="h4">{labels.warningTitle}</p>
-  <p class="mt-2">{labels.warningText}</p>
+  <p class="mt-2">{text}</p>
 </div>
