@@ -3,6 +3,8 @@
   "name": "paragliding-site",
   "compatibility_date": "2026-12-25",
   "assets": {
-    "directory": "./dist"
+    "directory": "./dist",
+    // Для неіснуючих адрес показуємо сторінку src/pages/404.astro
+    "not_found_handling": "404-page"
   }
 }

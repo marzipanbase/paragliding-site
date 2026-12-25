@@ -1,0 +1,37 @@
+---
+// Картка статті. Фото передається в <Fragment slot="photo"> або <Image slot="photo" />.
+// Без нього виходить варіант без фото
+import { labels } from '../data/site';
+
+interface Props {
+  /** Унікальний на сторінці, наприклад адреса статті латиницею */
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+}
+
+const { id, title, description, href } = Astro.props;
+const hasPhoto = Astro.slots.has('photo');
+---
+
+<article class:list={[!hasPhoto && 'rounded-medium bg-sky p-6']}>
+  {
+    hasPhoto && (
+      <div class="mb-4 aspect-3/2 overflow-hidden rounded-medium [&>img]:size-full [&>img]:object-cover">
+        <slot name="photo" />
+      </div>
+    )
+  }
+  <h3 id={`${id}-title`} class="h4">{title}</h3>
+  <p class="mt-2">{description}</p>
+  {/* Читач екрана почує «Читати статтю» разом із заголовком */}
+  <a
+    id={`${id}-link`}
+    href={href}
+    aria-labelledby={`${id}-link ${id}-title`}
+    class="mt-3 inline-block font-medium"
+  >
+    {labels.readArticle}
+  </a>
+</article>

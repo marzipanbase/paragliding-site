@@ -1,0 +1,27 @@
+---
+// Підвал. Рік підставляється під час збірки
+import { menu, privacy, siteName } from '../data/site';
+
+const year = new Date().getFullYear();
+const link = 'inline-block py-1 text-bg hover:text-bg';
+---
+
+<footer class="bg-deep text-bg">
+  <div class="mx-auto grid max-w-page gap-8 px-4 py-12 md:px-8">
+    <ul class="grid grid-cols-2 gap-x-6 gap-y-2 md:flex md:flex-wrap">
+      {
+        menu.map(({ label, href }) => (
+          <li>
+            <a href={href} class={link}>
+              {label}
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+    <div class="flex flex-wrap items-center justify-between gap-x-6 gap-y-2 text-small leading-small">
+      <a href={privacy.href} class={link}>{privacy.label}</a>
+      <p>© {year} {siteName}</p>
+    </div>
+  </div>
+</footer>

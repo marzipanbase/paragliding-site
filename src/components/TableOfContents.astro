@@ -1,0 +1,23 @@
+---
+// Зміст статті: посилання на її підзаголовки
+import { labels } from '../data/site';
+
+interface Props {
+  items: { slug: string; text: string }[];
+}
+
+const { items } = Astro.props;
+---
+
+<nav aria-labelledby="contents-title">
+  <h2 id="contents-title" class="h4">{labels.contents}</h2>
+  <ol class="mt-3 list-decimal pl-6">
+    {
+      items.map(({ slug, text }) => (
+        <li class="mt-2">
+          <a href={`#${slug}`}>{text}</a>
+        </li>
+      ))
+    }
+  </ol>
+</nav>

@@ -1,6 +1,13 @@
 ---
 // Службова сторінка: показує дизайн-систему. Закрита від пошукових систем.
-import '../styles/global.css';
+import ArticleCard from '../components/ArticleCard.astro';
+import LinkList from '../components/LinkList.astro';
+import ReviewBadge from '../components/ReviewBadge.astro';
+import SafetyWarning from '../components/SafetyWarning.astro';
+import TableOfContents from '../components/TableOfContents.astro';
+import UpdatedAt from '../components/UpdatedAt.astro';
+import { labels } from '../data/site';
+import Base from '../layouts/Base.astro';
 import css from '../styles/global.css?raw';
 
 // Коди кольорів і розміри читаємо з global.css, щоб вони завжди збігалися
@@ -41,137 +48,174 @@ const buttons = [
 const section = 'grid grid-cols-1 gap-6 py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,3fr)] lg:gap-12';
 ---
 
-<!doctype html>
-<html lang="uk">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="robots" content="noindex" />
-    <title>Дизайн-система</title>
-  </head>
-  <body>
-    <header class="bg-sky">
-      <div class="mx-auto max-w-page px-4 py-12 md:px-8 md:py-16">
-        <h1>Дизайн-система</h1>
+<Base title="Дизайн-система" noindex>
+  <header class="bg-sky">
+    <div class="mx-auto max-w-page px-4 py-12 md:px-8 md:py-16">
+      <h1>Дизайн-система</h1>
+    </div>
+  </header>
+
+  <div class="mx-auto max-w-page px-4 md:px-8">
+    <section class={section}>
+      <h2 class="h3">Кольори</h2>
+      <ul class="grid grid-cols-2 gap-6 md:grid-cols-3">
+        {
+          colors.map(({ id, name, code }) => (
+            <li>
+              <div
+                class="h-24 rounded-medium border border-border"
+                style={`background-color: var(--color-${id})`}
+              />
+              <p class="mt-2 font-medium">{name}</p>
+              <p class="small">{code}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class={section}>
+      <h2 class="h3">Заголовки й текст</h2>
+      <div class="article">
+        <p class="h1">[ЗАГОЛОВОК H1]</p>
+        <p class="h2">[ЗАГОЛОВОК H2]</p>
+        <p class="h3">[ЗАГОЛОВОК H3]</p>
+        <p class="h4">[ЗАГОЛОВОК H4]</p>
+        <p>{'[ТЕКСТ: основний] '.repeat(12)}</p>
+        <p class="small">{'[ТЕКСТ: дрібний] '.repeat(8)}</p>
+        <p class="h2">Ґґ Єє Іі Її ’ « » — №</p>
+        <p>Ґґ Єє Іі Її ’ « » — №</p>
       </div>
-    </header>
+    </section>
 
-    <main class="mx-auto max-w-page px-4 md:px-8">
-      <section class={section}>
-        <h2 class="h3">Кольори</h2>
-        <ul class="grid grid-cols-2 gap-6 md:grid-cols-3">
-          {
-            colors.map(({ id, name, code }) => (
-              <li>
-                <div
-                  class="h-24 rounded-medium border border-border"
-                  style={`background-color: var(--color-${id})`}
-                />
-                <p class="mt-2 font-medium">{name}</p>
-                <p class="small">{code}</p>
-              </li>
-            ))
-          }
+    <section class={section}>
+      <h2 class="h3">Елементи статті</h2>
+      <div class="article">
+        <p>[ТЕКСТ] <a href="#top">[ПОСИЛАННЯ]</a> [ТЕКСТ]</p>
+        <ul>
+          <li>[ПУНКТ СПИСКУ]</li>
+          <li>[ПУНКТ СПИСКУ]</li>
+          <li>[ПУНКТ СПИСКУ]</li>
         </ul>
-      </section>
-
-      <section class={section}>
-        <h2 class="h3">Заголовки й текст</h2>
-        <div class="article">
-          <p class="h1">[ЗАГОЛОВОК H1]</p>
-          <p class="h2">[ЗАГОЛОВОК H2]</p>
-          <p class="h3">[ЗАГОЛОВОК H3]</p>
-          <p class="h4">[ЗАГОЛОВОК H4]</p>
-          <p>{'[ТЕКСТ: основний] '.repeat(12)}</p>
-          <p class="small">{'[ТЕКСТ: дрібний] '.repeat(8)}</p>
-          <p class="h2">Ґґ Єє Іі Її ’ « » — №</p>
-          <p>Ґґ Єє Іі Її ’ « » — №</p>
+        <ol>
+          <li>[ПУНКТ СПИСКУ]</li>
+          <li>[ПУНКТ СПИСКУ]</li>
+          <li>[ПУНКТ СПИСКУ]</li>
+        </ol>
+        <blockquote>
+          <p>{'[ЦИТАТА] '.repeat(8)}</p>
+        </blockquote>
+        <div class="table-scroll" role="region" aria-label="Таблиця" tabindex="0">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">[СТОВПЕЦЬ]</th>
+                <th scope="col">[СТОВПЕЦЬ]</th>
+                <th scope="col">[СТОВПЕЦЬ]</th>
+              </tr>
+            </thead>
+            <tbody>
+              {
+                [1, 2, 3].map(() => (
+                  <tr>
+                    <td>[ТЕКСТ]</td>
+                    <td>[ТЕКСТ]</td>
+                    <td>[ТЕКСТ]</td>
+                  </tr>
+                ))
+              }
+            </tbody>
+          </table>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <section class={section}>
-        <h2 class="h3">Елементи статті</h2>
-        <div class="article">
-          <p>[ТЕКСТ] <a href="#top">[ПОСИЛАННЯ]</a> [ТЕКСТ]</p>
-          <ul>
-            <li>[ПУНКТ СПИСКУ]</li>
-            <li>[ПУНКТ СПИСКУ]</li>
-            <li>[ПУНКТ СПИСКУ]</li>
-          </ul>
-          <ol>
-            <li>[ПУНКТ СПИСКУ]</li>
-            <li>[ПУНКТ СПИСКУ]</li>
-            <li>[ПУНКТ СПИСКУ]</li>
-          </ol>
-          <blockquote>
-            <p>{'[ЦИТАТА] '.repeat(8)}</p>
-          </blockquote>
-          <div class="table-scroll" role="region" aria-label="Таблиця" tabindex="0">
-            <table>
-              <thead>
-                <tr>
-                  <th scope="col">[СТОВПЕЦЬ]</th>
-                  <th scope="col">[СТОВПЕЦЬ]</th>
-                  <th scope="col">[СТОВПЕЦЬ]</th>
-                </tr>
-              </thead>
-              <tbody>
-                {
-                  [1, 2, 3].map(() => (
-                    <tr>
-                      <td>[ТЕКСТ]</td>
-                      <td>[ТЕКСТ]</td>
-                      <td>[ТЕКСТ]</td>
-                    </tr>
-                  ))
-                }
-              </tbody>
-            </table>
+    <section class={section}>
+      <h2 class="h3">Кнопки</h2>
+      <div class="grid gap-8">
+        {
+          buttons.map(([name, variant]) => (
+            <div>
+              <h3 class="h4">{name}</h3>
+              <ul class="mt-4 grid gap-6 md:grid-cols-3">
+                {states.map(([label, state]) => (
+                  <li>
+                    <p class="small mb-3">{label}</p>
+                    <button type="button" class:list={['button', variant, state]}>
+                      [КНОПКА]
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))
+        }
+      </div>
+    </section>
+
+    <section class={section}>
+      <h2 class="h3">Відступи</h2>
+      <ul class="grid gap-3">
+        {
+          spacing.map(({ step, px }) => (
+            <li class="flex items-center gap-4">
+              <span class="small w-24 shrink-0">
+                {step}: {px} px
+              </span>
+              <span
+                class="h-6 rounded-small bg-deep"
+                style={`width: var(--spacing-${step})`}
+              />
+            </li>
+          ))
+        }
+      </ul>
+    </section>
+
+    <section class={section}>
+      <h2 class="h3">Спільні блоки</h2>
+      <div class="grid grid-cols-1 gap-12">
+        <div>
+          <h3 class="h4 mb-4">Картка статті</h3>
+          <div class="grid items-start gap-8 md:grid-cols-2">
+            <ArticleCard id="card-photo" title="[ЗАГОЛОВОК]" description="[ТЕКСТ]" href="#">
+              <div slot="photo" class="flex h-full items-center justify-center bg-sky">
+                [ФОТО: 3:2]
+              </div>
+            </ArticleCard>
+            <ArticleCard id="card-text" title="[ЗАГОЛОВОК]" description="[ТЕКСТ]" href="#" />
           </div>
         </div>
-      </section>
-
-      <section class={section}>
-        <h2 class="h3">Кнопки</h2>
-        <div class="grid gap-8">
-          {
-            buttons.map(([name, variant]) => (
-              <div>
-                <h3 class="h4">{name}</h3>
-                <ul class="mt-4 grid gap-6 md:grid-cols-3">
-                  {states.map(([label, state]) => (
-                    <li>
-                      <p class="small mb-3">{label}</p>
-                      <button type="button" class:list={['button', variant, state]}>
-                        [КНОПКА]
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))
-          }
+        <div>
+          <h3 class="h4 mb-4">Попередження про безпеку</h3>
+          <div class="article"><SafetyWarning /></div>
         </div>
-      </section>
-
-      <section class={section}>
-        <h2 class="h3">Відступи</h2>
-        <ul class="grid gap-3">
-          {
-            spacing.map(({ step, px }) => (
-              <li class="flex items-center gap-4">
-                <span class="small w-24 shrink-0">
-                  {step}: {px} px
-                </span>
-                <span
-                  class="h-6 rounded-small bg-deep"
-                  style={`width: var(--spacing-${step})`}
-                />
-              </li>
-            ))
-          }
-        </ul>
-      </section>
-    </main>
-  </body>
-</html>
+        <div>
+          <h3 class="h4 mb-4">Позначка</h3>
+          <ReviewBadge />
+        </div>
+        <div>
+          <h3 class="h4 mb-4">Блоки статті</h3>
+          <div class="article">
+            <UpdatedAt date="[дата]" />
+            <TableOfContents
+              items={[1, 2, 3].map(() => ({ slug: 'top', text: '[ЗАГОЛОВОК]' }))}
+            />
+            <LinkList title={labels.sources} items={[{ text: '[ТЕКСТ]', href: '#' }, { text: '[ТЕКСТ]' }]} />
+            <LinkList
+              title={labels.related}
+              items={[1, 2].map(() => ({ text: '[ЗАГОЛОВОК]', href: '#' }))}
+            />
+          </div>
+        </div>
+        <div>
+          <h3 class="h4 mb-4">Кнопки й посилання</h3>
+          <div class="flex flex-wrap gap-4">
+            <a href="/" class="button button-primary">{labels.home}</a>
+            <a href="#" class="button button-secondary">{labels.allArticles}</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</Base>
