@@ -2,6 +2,7 @@
 // Головна сторінка. Замість текстів і фото поки заглушки.
 // Коли власник погодить тексти, прибери noindex тут і адресу "/" з фільтра в astro.config.mjs
 import ArticleList from '../components/ArticleList.astro';
+import ClosedSkyNote from '../components/ClosedSkyNote.astro';
 import Photo from '../components/Photo.astro';
 import SafetyWarning from '../components/SafetyWarning.astro';
 import { labels, menu } from '../data/site';
@@ -34,6 +35,8 @@ const articles = [1, 2, 3].map((number) => ({
     </div>
   </section>
 
+  <ClosedSkyNote class="mx-auto max-w-page px-4 pt-16 md:px-8 md:pt-24" />
+
   <section class="mx-auto max-w-page px-4 py-16 md:px-8 md:py-24">
     <h2 class="mb-8">[ЗАГОЛОВОК: блок статей]</h2>
     <ArticleList articles={articles} />
@@ -57,6 +60,6 @@ const articles = [1, 2, 3].map((number) => ({
   </section>
 
   <div class="mx-auto max-w-page px-4 py-16 md:px-8 md:py-24">
-    <SafetyWarning />
+    <SafetyWarning text={labels.warningTextHome} />
   </div>
 </Base>

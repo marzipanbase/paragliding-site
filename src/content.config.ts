@@ -2,7 +2,7 @@
 import { defineCollection } from 'astro:content';
 import { glob, type Loader } from 'astro/loaders';
 import { z } from 'astro/zod';
-import { menu } from './data/site';
+import { sections } from './data/site';
 
 const files = glob({ base: './src/content/statti', pattern: '**/*.md' });
 
@@ -31,7 +31,7 @@ const text = (field: string) => {
 const flag = (field: string) =>
   z.boolean({ error: `У полі ${field} має бути true або false.` }).default(true);
 
-const sections = menu.map(({ label }) => label);
+const sectionNames = sections.map(({ label }) => label);
 
 const statti = defineCollection({
   loader: withoutDrafts,
@@ -40,8 +40,8 @@ const statti = defineCollection({
       .object({
         title: text('title'),
         description: text('description'),
-        section: z.enum(sections, {
-          error: `У полі section має бути один із розділів: ${sections.join(', ')}.`,
+        section: z.enum(sectionNames, {
+          error: `У полі section має бути один із розділів: ${sectionNames.join(', ')}.`,
         }),
         updated: z
           .date({ error: 'Дату в полі updated запишіть так: 2026-12-25, без лапок.' })
