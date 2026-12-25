@@ -38,13 +38,21 @@
 - `src/styles/global.css`: дизайн-система, тобто всі змінні, базові стилі й кнопки
 - `src/data/site.ts`: усі погоджені службові написи й пункти меню
 - `src/layouts/Base.astro`: основа кожної сторінки (title, description, noindex, шапка, підвал)
+- `src/layouts/Section.astro`: шаблон розділу (заголовок, вступ, картки статей)
+- `src/layouts/Article.astro`: шаблон статті
+- `src/content.config.ts`: поля статей і правила, за якими збірка зупиняється з помилкою
+- `src/content/statti/`: статті в Markdown і фото до них
 - `src/components/`: спільні блоки
   - `Header.astro`, `Footer.astro`: шапка з меню та підвал
   - `ArticleCard.astro`: картка статті, з фото або без
+  - `ArticleList.astro`: сітка карток для головної та розділів
+  - `Photo.astro`: фото або його заглушка
   - `SafetyWarning.astro`: попередження про безпеку
   - `ReviewBadge.astro`: позначка «Потрібна перевірка інструктором»
   - `TableOfContents.astro`, `UpdatedAt.astro`: зміст статті та рядок «Оновлено»
   - `LinkList.astro`: блоки «Джерела» і «Читайте також»
+- `src/pages/index.astro`: головна (поки noindex, немає в sitemap)
+- `src/pages/shablony/`: показ шаблонів із заглушками, `/shablony/rozdil/` і `/shablony/stattia/` (noindex, немає в sitemap)
 - `src/pages/404.astro`: сторінка помилки (noindex)
 - `src/pages/styleguide.astro`: службова сторінка `/styleguide/`, де видно дизайн-систему та спільні блоки (noindex, немає в sitemap)
 - `astro.config.mjs`: налаштування Astro, Tailwind і sitemap
@@ -52,6 +60,16 @@
 - `public/_headers`: закриває тимчасові адреси `workers.dev` від пошукових систем (noindex)
 
 Онови цей список, коли з'являться нові папки. План є в `ROADMAP.md`.
+
+### Як додати статтю
+
+1. Створи `src/content/statti/nazva-latynytseiu.md`. Поля й приклад є в `README.md`, правила в `src/content.config.ts`.
+2. Текст бери лише погоджений (розділ 1). У тексті починай із `##`: H1 шаблон ставить сам.
+3. Фото клади в ту саму папку, поле `photoAlt` тоді обов'язкове.
+4. Залишай `draft: true`, поки власник не погодить текст. Чернетка перевіряється, але в збірку не потрапляє.
+5. `needsReview: false` став лише після підтвердження власника, що статтю перевірив інструктор. Без цього `draft: false` зупинить збірку.
+
+Сторінок з адресами статей і розділів ще немає: їх буде створено, коли власник погодить адреси.
 
 ## 5. Правила дизайну
 

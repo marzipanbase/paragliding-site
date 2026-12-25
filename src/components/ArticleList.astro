@@ -1,0 +1,41 @@
+---
+// Сітка карток статей для головної та сторінок розділів
+import ArticleCard from './ArticleCard.astro';
+import Photo, { type PhotoSource } from './Photo.astro';
+
+export interface ArticleItem {
+  /** Унікальний на сторінці, латиницею */
+  id: string;
+  title: string;
+  description: string;
+  href: string;
+  photo?: PhotoSource;
+}
+
+interface Props {
+  articles: ArticleItem[];
+}
+
+const { articles } = Astro.props;
+---
+
+<ul class="grid items-start gap-x-8 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
+  {
+    articles.map(({ photo, ...article }) => (
+      <li>
+        {photo ? (
+          <ArticleCard {...article}>
+            <Photo
+              slot="photo"
+              photo={photo}
+              sizes="(width >= 64rem) 22rem, (width >= 48rem) 50vw, 100vw"
+              class="size-full"
+            />
+          </ArticleCard>
+        ) : (
+          <ArticleCard {...article} />
+        )}
+      </li>
+    ))
+  }
+</ul>
